@@ -3,401 +3,1719 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
-  <title>Builder</title>
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>CosplayMall</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg-primary: #0b1120;
-      --bg-card: #131c31;
-      --bg-elevated: #1e293b;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
+      --bg-main: #0a0a0c;
+      --bg-card: #141418;
+      --bg-elevated: #1e1e26;
+      --orange: #ff6a00;
+      --orange-bright: #ff8c24;
+      --orange-soft: rgba(255, 106, 0, 0.14);
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #283548;
-      --success: #34d399;
-      --warning: #fbbf24;
+      --text-muted: #a1a1aa;
+      --border: #2a2a35;
+      --success: #22c55e;
+      --preorder: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-primary);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 85% 8%, rgba(255, 106, 0, 0.16), transparent 36%),
+        linear-gradient(rgba(255, 106, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 0, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 85px;
+      padding-bottom: 95px;
     }
+
+    .anime-strip {
+      height: 4px;
+      background: linear-gradient(90deg, #ff4500, #ff8c00, #ffb703);
+    }
+
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 17, 32, 0.95);
-      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #ff3d00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      color: #0a0a0c;
+      box-shadow: 0 0 14px rgba(255, 106, 0, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand h1 span {
+      color: var(--orange);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost.active-mode {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .btn-ghost.verified-badge {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #0a0a0c;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    #installBtn {
+      display: none;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px 10px 36px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--orange);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--orange);
+      color: #0a0a0c;
+      border-color: var(--orange);
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #17171d 0%, #24140a 100%);
+      border: 1px solid rgba(255, 106, 0, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-banner::after {
+      content: "✦";
+      position: absolute;
+      right: 14px;
+      bottom: -8px;
+      font-size: 72px;
+      color: rgba(255, 106, 0, 0.12);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--orange);
+      background: var(--orange-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner h2 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .product-visual {
+      background: #101015;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-chip {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .chip-preorder {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .chip-instock {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .qty-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(10, 10, 12, 0.85);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 14px;
+    }
+
+    .anime-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .product-body h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--orange-bright);
+    }
+
+    .lead-time {
+      font-size: 12px;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .order-btn {
+      flex: 1;
+      min-width: 130px;
+      background: var(--orange);
+      color: #0a0a0c;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .order-btn:disabled {
+      background: #27272a;
+      color: #71717a;
+      cursor: not-allowed;
+    }
+
+    .inquire-btn {
+      background: var(--orange-soft);
+      color: var(--orange-bright);
+      border: 1px solid rgba(255, 106, 0, 0.45);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fab-chat {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--orange), #ff3d00);
+      color: #0a0a0c;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(255, 106, 0, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-main);
+      overflow-y: auto;
+      padding-bottom: 48px;
+    }
+
+    .modal.open { display: block; }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 12, 0.95);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 34px; height: 34px; background: var(--accent); border-radius: 9px;
-      display: flex; align-items: center; justify-content: center;
-      color: #0b1120; font-weight: 800; font-size: 18px;
-    }
-    .brand h1 { font-size: 20px; font-weight: 700; }
-    .brand span {
-      font-size: 11px; color: var(--accent); background: var(--accent-glow);
-      padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    #installBtn {
-      display: none; background: var(--accent); color: #0b1120; border: none;
-      padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .search-box { position: relative; flex: 1; }
-    .search-box input {
-      width: 100%; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-main); padding: 11px 12px 11px 36px; border-radius: 10px; font-size: 14px; outline: none;
-    }
-    .search-box input:focus { border-color: var(--accent); }
-    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
-    .search-btn {
-      background: var(--accent); color: #0b1120; border: none; padding: 0 16px;
-      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
-    }
-    .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .pill {
-      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer;
-    }
-    .pill.active { background: var(--accent); color: #0b1120; font-weight: 600; border-color: var(--accent); }
-    main { padding: 16px; max-width: 720px; margin: 0 auto; }
-    .section-label {
-      font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);
-      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .status-badge { color: var(--success); font-size: 11px; font-weight: 600; }
-    .grid { display: grid; gap: 14px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; cursor: pointer;
-    }
-    .card-diagram {
-      background: #091326;
-      background-image: linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-      background-size: 18px 18px;
-      height: 150px; display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--border); padding: 10px; overflow: hidden;
-    }
-    .card-diagram img { max-height: 130px; max-width: 100%; object-fit: contain; border-radius: 8px; }
-    .card-body { padding: 14px; }
-    .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; }
-    .tag { color: var(--accent); font-weight: 600; }
-    .difficulty { color: var(--warning); background: rgba(251, 191, 36, 0.1); padding: 2px 8px; border-radius: 6px; }
-    .online-pill { color: var(--success); background: rgba(52, 211, 153, 0.12); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-    .card h2 { font-size: 17px; margin-bottom: 6px; }
-    .card p { font-size: 13px; color: var(--text-muted); }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg-primary); overflow-y: auto; padding-bottom: 40px; }
-    .modal.open { display: block; }
-    .modal-header {
-      position: sticky; top: 0; background: rgba(11, 17, 32, 0.95);
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 12px; z-index: 10;
+    .modal-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
+
     .back-btn {
-      background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 8px; font-size: 14px; cursor: pointer;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .modal-content { padding: 16px; max-width: 720px; margin: 0 auto; }
-    .info-block {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 15px; margin-bottom: 14px;
+
+    .modal-body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    .info-block h3 { font-size: 15px; color: var(--accent); margin-bottom: 10px; }
-    .step-item { display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .step-num {
-      min-width: 26px; height: 26px; background: var(--accent-glow); border: 1px solid var(--accent);
-      color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 12px;
+
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .ext-links { display: grid; gap: 8px; margin-top: 8px; }
-    .ext-link {
-      display: block; text-align: center; background: var(--bg-elevated); color: var(--accent);
-      text-decoration: none; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 13px; font-weight: 600;
+
+    .box h3 {
+      font-size: 14px;
+      color: var(--orange);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .fab {
-      position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #0b1120;
-      border: none; border-radius: 999px; padding: 13px 18px; font-weight: 700; font-size: 14px; cursor: pointer;
+
+    .form-group {
+      margin-bottom: 12px;
     }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-main); padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
     }
-    .save-btn {
-      width: 100%; background: var(--accent); color: #0b1120; border: none;
-      padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-top: 8px; cursor: pointer;
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group input[type="file"] {
+      padding: 8px;
+      font-size: 13px;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .otp-banner {
+      background: rgba(255, 106, 0, 0.12);
+      border: 1px dashed var(--orange);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #fed7aa;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .otp-banner.show {
+      display: block;
+    }
+
+    .img-preview-box {
+      margin-top: 10px;
+      background: #0f0f13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+    }
+
+    .img-preview-box.show {
+      display: block;
+    }
+
+    .img-preview-box img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .mini-clear-btn {
+      margin-top: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-orange {
+      width: 100%;
+      background: var(--orange);
+      color: #0a0a0c;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .channel-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 11px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .channel-btn.highlight {
+      border-color: var(--orange);
+      color: var(--orange-bright);
+    }
+
+    .payment-details {
+      background: #0f0f13;
+      border: 1px dashed rgba(255, 106, 0, 0.5);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 8px;
+      white-space: pre-line;
+      color: #e4e4e7;
+    }
+
+    .order-receipt {
+      background: #0f0f13;
+      border: 1px solid var(--orange);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-line;
+      margin-top: 12px;
+      color: #fef3c7;
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--bg-elevated);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .log-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .log-date {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .badge-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .badge-paid {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .log-details {
+      font-size: 13px;
+      color: #e4e4e7;
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .log-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
+  <div class="anime-strip"></div>
+
   <header>
     <div class="header-top">
       <div class="brand">
-        <div class="brand-icon">B</div>
-        <h1>Builder</h1>
-        <span>ONLINE + OFFLINE</span>
+        <div class="brand-badge">CM</div>
+        <div>
+          <h1>Cosplay<span>Mall</span></h1>
+          <small>Anime Character Outfits & Pre-Orders</small>
+        </div>
       </div>
-      <button id="installBtn">Install App</button>
+      <div class="header-actions">
+        <button id="installBtn" class="btn-ghost">Install</button>
+        <button id="customerRegBtn" class="btn-ghost" onclick="openCustomerRegModal()">Register</button>
+        <button id="orderLogBtn" class="btn-ghost" onclick="openOrderLogModal()">🔒 Orders (0)</button>
+        <button id="sellerToggleBtn" class="btn-ghost" onclick="toggleSellerMode()">🔒 Seller: OFF</button>
+        <button class="btn-orange" onclick="openAddModal()">+ Add Item</button>
+      </div>
     </div>
 
-    <form class="search-row" id="searchForm">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search any device, machine, or experiment..." />
-      </div>
-      <button type="submit" class="search-btn">Search</button>
-    </form>
+    <div class="search-box">
+      <span class="search-icon">🔎</span>
+      <input type="text" id="searchInput" placeholder="Search anime, character, or cosplay outfit..." />
+    </div>
 
-    <div class="filters" id="filterBar">
-      <button class="pill active" data-cat="All">Featured</button>
-      <button class="pill" data-cat="Machines">Machines</button>
-      <button class="pill" data-cat="Devices">Devices</button>
-      <button class="pill" data-cat="Science">Science Experiments</button>
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-filter="All">All Outfits</button>
+      <button class="pill" data-filter="Pre-Order">Pre-Order</button>
+      <button class="pill" data-filter="In Stock">On-Hand / Ready</button>
     </div>
   </header>
 
   <main>
-    <div class="section-label">
-      <span id="resultCount">Simplified Technical Blueprints</span>
-      <span class="status-badge">● ONLINE READY</span>
+    <div class="hero-banner">
+      <div>
+        <span class="hero-tag">✦ Cosplay Seller Hub</span>
+        <h2>Gear Up For Your Next Con</h2>
+        <p>Customer Gmail OTP verification, manual stock & pre-order lead times.</p>
+      </div>
     </div>
-    <div class="grid" id="blueprintGrid"></div>
+
+    <div class="section-header">
+      <span id="catalogCount">Cosplay Catalog</span>
+      <span id="modeHint">Buyer Catalog View</span>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
   </main>
 
-  <button class="fab" onclick="openAddModal()">+ Save Blueprint</button>
+  <button class="fab-chat" onclick="openInquiryModal('')">💬 Ask Seller</button>
 
-  <div class="modal" id="detailModal">
-    <div class="modal-header">
-      <button class="back-btn" onclick="closeModal('detailModal')">← Back</button>
-      <h2 id="modalTitle" style="font-size: 16px;">Blueprint</h2>
+  <div class="modal" id="customerRegModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('customerRegModal')">← Back</button>
+        <h2 style="font-size: 15px;">Customer Registration & Gmail OTP</h2>
+      </div>
     </div>
-    <div class="modal-content" id="modalBody"></div>
+    <div class="modal-body">
+      <form id="customerRegForm" class="box">
+        <h3>Register Customer Details</h3>
+        <div class="form-group">
+          <label>Pangalan / Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Roden / Cosplay Buyer" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="regPhone" placeholder="e.g., 09XX-XXX-XXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Gmail Address</label>
+          <div class="otp-row">
+            <input type="email" id="regEmail" placeholder="e.g., buyer@gmail.com" required />
+            <button type="button" class="btn-orange" onclick="sendOtpToGmail()">Send OTP</button>
+          </div>
+        </div>
+
+        <div class="otp-banner" id="otpTestBanner"></div>
+
+        <div class="form-group">
+          <label>Enter 6-Digit Gmail OTP</label>
+          <input type="text" id="regOtpInput" maxlength="6" inputmode="numeric" placeholder="6-digit code" required />
+        </div>
+
+        <button type="submit" class="submit-orange">Verify OTP & Complete Registration</button>
+      </form>
+
+      <div class="box" id="currentCustomerBox" style="display:none;">
+        <h3>Verified Customer Account</h3>
+        <p id="currentCustomerSummary" style="font-size:13px;color:#4ade80;white-space:pre-line;"></p>
+      </div>
+    </div>
   </div>
 
-  <div class="modal" id="addModal">
-    <div class="modal-header">
-      <button class="back-btn" onclick="closeModal('addModal')">← Cancel</button>
-      <h2 style="font-size: 16px;">Add Simplified Blueprint</h2>
+  <div class="modal" id="inquiryModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('inquiryModal')">← Back</button>
+        <h2 style="font-size: 15px;">Message / Inquiry to Seller</h2>
+      </div>
     </div>
-    <div class="modal-content">
-      <form id="addForm">
+    <div class="modal-body">
+      <div class="box">
+        <h3>Customer Inquiry Form</h3>
         <div class="form-group">
-          <label>Project / Device Name</label>
-          <input type="text" id="newTitle" required />
+          <label>Your Name / Cosplay Handle</label>
+          <input type="text" id="inqName" placeholder="e.g., Mika / @mika.cos" />
         </div>
         <div class="form-group">
-          <label>Category</label>
-          <select id="newCategory">
-            <option value="Devices">Devices</option>
-            <option value="Machines">Machines</option>
-            <option value="Science">Science</option>
+          <label>Costume / Topic</label>
+          <input type="text" id="inqItem" placeholder="e.g., Tanjiro Cosplay Set - Size & Rush Order" />
+        </div>
+        <div class="form-group">
+          <label>Your Contact (Email, Mobile, or FB Link)</label>
+          <input type="text" id="inqContact" placeholder="e.g., 09XX-XXX-XXXX or buyer@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Your Question / Message</label>
+          <textarea id="inqMessage" rows="4" placeholder="Hi! Ask ko lang kung available pa ang size M at kung aabot bago ang next con..."></textarea>
+        </div>
+
+        <button type="button" class="submit-orange" onclick="sendEmailInquiry()">✉️ Send Inquiry via Email</button>
+
+        <div class="channel-grid">
+          <button type="button" class="channel-btn highlight" onclick="openDirectChat()">💬 Live Chat (Messenger/FB)</button>
+          <button type="button" class="channel-btn" onclick="sendSmsInquiry()">📱 Send via SMS</button>
+        </div>
+        <button type="button" class="copy-btn" onclick="copyInquiryText()">📋 Copy Inquiry Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('orderModal')">← Back</button>
+        <h2 id="orderModalTitle" style="font-size: 15px;">Order Cosplay</h2>
+      </div>
+    </div>
+    <div class="modal-body" id="orderModalBody"></div>
+  </div>
+
+  <div class="modal" id="orderLogModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('orderLogModal')">← Back</button>
+        <h2 style="font-size: 15px;">Order Log & Registered Customers</h2>
+      </div>
+      <button class="del-btn" style="padding:7px 10px;" onclick="clearOrderLog()">Clear Log</button>
+    </div>
+    <div class="modal-body" id="orderLogBody"></div>
+  </div>
+
+  <div class="modal" id="inventoryModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('inventoryModal')">← Cancel</button>
+        <h2 id="invModalTitle" style="font-size: 15px;">Add Manual Inventory</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <form id="inventoryForm" class="box">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>Cosplay Outfit Name</label>
+          <input type="text" id="invName" placeholder="e.g., Full Cosplay Costume Set + Wig" required />
+        </div>
+        <div class="form-group">
+          <label>Anime / Character</label>
+          <input type="text" id="invCharacter" placeholder="e.g., Demon Slayer - Tanjiro Kamado" required />
+        </div>
+        <div class="form-group">
+          <label>Price (₱ PHP)</label>
+          <input type="number" id="invPrice" min="1" step="0.01" placeholder="1850" required />
+        </div>
+        <div class="form-group">
+          <label>Available Quantity (Stock)</label>
+          <input type="number" id="invQty" min="0" value="5" required />
+        </div>
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="invType">
+            <option value="Pre-Order">Pre-Order</option>
+            <option value="In Stock">In Stock</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Difficulty</label>
-          <select id="newDifficulty">
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-          </select>
+          <label>Pre-Order / Processing Time (Gaano katagal matapos)</label>
+          <input type="text" id="invLeadTime" placeholder="e.g., 2 to 3 weeks production" required />
         </div>
         <div class="form-group">
-          <label>How It Works</label>
-          <textarea id="newSummary" rows="3" required></textarea>
+          <label>Sizes / Inclusions Note</label>
+          <input type="text" id="invNote" placeholder="e.g., Sizes XS-XXL, includes top, pants, belt, haori" />
         </div>
         <div class="form-group">
-          <label>Parts & Materials (comma separated)</label>
-          <input type="text" id="newMaterials" required />
+          <label>Outfit Photo from Phone Gallery (Optional)</label>
+          <input type="file" id="invImageFile" accept="image/*" />
+          <div class="img-preview-box" id="invPreviewBox">
+            <img id="invPreviewImg" src="" alt="Selected costume preview" />
+            <button type="button" class="mini-clear-btn" onclick="clearSelectedImage()">Remove Photo</button>
+          </div>
+        </div>
+        <button type="submit" class="submit-orange">Save to CosplayMall Inventory</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="paymentSettingsModal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <button class="back-btn" onclick="closeModal('paymentSettingsModal')">← Back</button>
+        <h2 style="font-size: 15px;">Seller Payment & Contact</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <form id="paymentForm" class="box">
+        <h3>Payment Accounts & Inquiry Channels</h3>
+        <div class="form-group">
+          <label>GCash Account Number</label>
+          <input type="text" id="payGcash" required />
         </div>
         <div class="form-group">
-          <label>Steps (one per line)</label>
-          <textarea id="newSteps" rows="4" required></textarea>
+          <label>Maya Account Number</label>
+          <input type="text" id="payMaya" required />
         </div>
-        <button type="submit" class="save-btn">Save Blueprint</button>
+        <div class="form-group">
+          <label>GoTyme Bank Account Number</label>
+          <textarea id="payBank" rows="2" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Seller Inquiry Email</label>
+          <input type="email" id="payEmail" required />
+        </div>
+        <div class="form-group">
+          <label>Live Chat Link (m.me/username or FB Page URL)</label>
+          <input type="url" id="payChatUrl" placeholder="https://m.me/yourpage" />
+        </div>
+        <div class="form-group">
+          <label>Seller SMS Number</label>
+          <input type="text" id="paySms" required />
+        </div>
+        <button type="submit" class="submit-orange">Save Seller Info</button>
       </form>
     </div>
   </div>
 
   <script>
-    const defaultBlueprints = [
+    const SELLER_PIN = "1820";
+    // Optional: ikabit ang iyong libreng EmailJS endpoint/webhook dito kung gusto ng actual inbox delivery
+    const REAL_OTP_WEBHOOK_URL = "";
+
+    const defaultItems = [
       {
         id: 1,
-        title: "Homopolar Electric Motor",
-        category: "Machines",
-        difficulty: "Beginner",
-        summary: "Converts electrical energy into spinning motion using a battery, a magnet, and a copper wire.",
-        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="95" y="20" width="30" height="50" rx="4" stroke="#38bdf8" stroke-width="2"/><rect x="88" y="70" width="44" height="12" rx="2" stroke="#34d399" stroke-width="2"/><path d="M110 20 C70 20, 70 76, 88 76" stroke="#fbbf24" stroke-width="2.5"/><path d="M110 20 C150 20, 150 76, 132 76" stroke="#fbbf24" stroke-width="2.5"/></svg>`,
-        steps: [
-          { title: "Attach Magnet", text: "Place the magnet on the negative end of the battery." },
-          { title: "Shape Wire", text: "Bend copper wire to touch the top terminal and brush the magnet." }
-        ]
+        name: "Haori & Uniform Cosplay Set",
+        character: "Demon Slayer — Kamado Tanjiro",
+        price: 1650,
+        qty: 8,
+        type: "Pre-Order",
+        leadTime: "10–14 days tailoring & shipping",
+        note: "Sizes S–XL available; includes checkered haori, uniform, and leg wraps.",
+        image: ""
       },
       {
         id: 2,
-        title: "Hydraulic Lift",
-        category: "Machines",
-        difficulty: "Beginner",
-        summary: "Uses water-filled syringes and tubing to transfer force and lift a platform.",
-        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="25" y="45" width="45" height="20" stroke="#38bdf8" stroke-width="2"/><path d="M70 55 Q115 85 160 65" stroke="#38bdf8" stroke-width="3"/><rect x="150" y="30" width="24" height="40" stroke="#34d399" stroke-width="2"/></svg>`,
-        steps: [
-          { title: "Fill with Water", text: "Remove air bubbles from syringes and tubing." },
-          { title: "Connect Lift", text: "Push the small syringe to raise the platform." }
-        ]
+        name: "Cyber Runner Jacket & Harness Set",
+        character: "Cyberpunk Edgerunners — David Martinez",
+        price: 2200,
+        qty: 4,
+        type: "In Stock",
+        leadTime: "Ready to ship in 1–2 days",
+        note: "Faux leather cropped jacket with adjustable straps.",
+        image: ""
+      },
+      {
+        id: 3,
+        name: "Sorcerer Coat & Eye Bandage Pack",
+        character: "Jujutsu Kaisen — Gojo Satoru",
+        price: 1490,
+        qty: 6,
+        type: "Pre-Order",
+        leadTime: "7–10 days production",
+        note: "High-collar black jacket + prop blindfold.",
+        image: ""
       }
     ];
 
-    let blueprints = JSON.parse(localStorage.getItem("builder_blueprints_v3")) || defaultBlueprints;
-    let activeCategory = "All";
+    const defaultPayments = {
+      gcash: "09305267955",
+      maya: "09305267955",
+      bank: "GoTyme Bank — 011608585295",
+      email: "nedestacio747@gmail.com",
+      chatUrl: "https://m.me/",
+      sms: "09305267955"
+    };
 
-    function renderCards(items) {
-      const grid = document.getElementById("blueprintGrid");
+    let inventory = JSON.parse(localStorage.getItem("cosplaymall_inv_v1")) || defaultItems;
+    let payments = Object.assign({}, defaultPayments, JSON.parse(localStorage.getItem("cosplaymall_pay_v3")) || {});
+    let orderLogs = JSON.parse(localStorage.getItem("cosplaymall_orders_v1")) || [];
+    let registeredCustomers = JSON.parse(localStorage.getItem("cosplaymall_customers_v1")) || [];
+    let activeCustomer = JSON.parse(localStorage.getItem("cosplaymall_active_customer_v1")) || null;
+    let pendingOtp = { code: "", email: "", expiresAt: 0 };
+    let pendingActionAfterReg = null;
+    let currentDraftImage = "";
+    let sellerUnlocked = false;
+    let sellerMode = false;
+    let activeFilter = "All";
+
+    function verifySellerPin() {
+      if (sellerUnlocked) return true;
+      const entered = prompt("Enter Seller PIN:");
+      if (entered === null) return false;
+      if (entered.trim() === SELLER_PIN) {
+        sellerUnlocked = true;
+        return true;
+      }
+      alert("Maling PIN. Seller access denied.");
+      return false;
+    }
+
+    function lockSellerSession() {
+      sellerUnlocked = false;
+      sellerMode = false;
+      updateSellerUI();
+      renderCatalog();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem("cosplaymall_inv_v1", JSON.stringify(inventory));
+        localStorage.setItem("cosplaymall_pay_v3", JSON.stringify(payments));
+        localStorage.setItem("cosplaymall_orders_v1", JSON.stringify(orderLogs));
+        localStorage.setItem("cosplaymall_customers_v1", JSON.stringify(registeredCustomers));
+        if (activeCustomer) {
+          localStorage.setItem("cosplaymall_active_customer_v1", JSON.stringify(activeCustomer));
+        }
+        updateOrderLogCount();
+        updateCustomerRegButton();
+        return true;
+      } catch (err) {
+        alert("Puno na ang storage ng browser para sa mga larawan. Mag-delete ng ilang item o gumamit ng mas maliit na image.");
+        return false;
+      }
+    }
+
+    function updateCustomerRegButton() {
+      const btn = document.getElementById("customerRegBtn");
+      if (!btn) return;
+      if (activeCustomer && activeCustomer.verified) {
+        btn.textContent = `✓ ${activeCustomer.name.split(" ")[0]}`;
+        btn.classList.add("verified-badge");
+      } else {
+        btn.textContent = "Register";
+        btn.classList.remove("verified-badge");
+      }
+    }
+
+    function renderActiveCustomerBox() {
+      const box = document.getElementById("currentCustomerBox");
+      const summary = document.getElementById("currentCustomerSummary");
+      if (!activeCustomer || !activeCustomer.verified) {
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      summary.textContent = `Pangalan: ${activeCustomer.name}\nNumber: ${activeCustomer.phone}\nGmail: ${activeCustomer.email}\nStatus: OTP Verified`;
+    }
+
+    function openCustomerRegModal(afterAction = null) {
+      pendingActionAfterReg = afterAction;
+      if (activeCustomer) {
+        document.getElementById("regName").value = activeCustomer.name || "";
+        document.getElementById("regPhone").value = activeCustomer.phone || "";
+        document.getElementById("regEmail").value = activeCustomer.email || "";
+      }
+      renderActiveCustomerBox();
+      document.getElementById("customerRegModal").classList.add("open");
+    }
+
+    async function sendOtpToGmail() {
+      const email = document.getElementById("regEmail").value.trim();
+      const name = document.getElementById("regName").value.trim() || "Customer";
+      if (!email || !email.toLowerCase().endsWith("@gmail.com")) {
+        alert("Ilagay ang valid na @gmail.com address bago magpadala ng OTP.");
+        return;
+      }
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pendingOtp = {
+        code,
+        email: email.toLowerCase(),
+        expiresAt: Date.now() + 5 * 60 * 1000
+      };
+
+      const banner = document.getElementById("otpTestBanner");
+      banner.classList.add("show");
+
+      if (REAL_OTP_WEBHOOK_URL) {
+        try {
+          await fetch(REAL_OTP_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ to_email: email, to_name: name, otp_code: code })
+          });
+          banner.textContent = `Naipadala na ang 6-digit OTP sa ${email}. I-check ang inbox o spam folder mo.`;
+          return;
+        } catch (_) {
+          banner.textContent = `Hindi nakakonekta sa mail service. Test OTP para sa ${email}: ${code}`;
+          return;
+        }
+      }
+
+      banner.innerHTML = `<b>Gmail OTP Generated para sa ${email}:</b> <span style="font-size:15px;font-weight:900;color:#ff8c24;">${code}</span><br><span style="color:#a1a1aa;">(Demo OTP display habang walang external email webhook; valid nang 5 minuto.)</span>`;
+    }
+
+    document.getElementById("customerRegForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const otpInput = document.getElementById("regOtpInput").value.trim();
+
+      if (!name || !phone || !email) {
+        alert("Kumpletuhin ang pangalan, number, at Gmail address.");
+        return;
+      }
+      if (!email.endsWith("@gmail.com")) {
+        alert("Gmail address (@gmail.com) ang gamitin.");
+        return;
+      }
+      if (!pendingOtp.code || Date.now() > pendingOtp.expiresAt) {
+        alert("Mag-click muna ng 'Send OTP' para makakuha ng bagong 6-digit code.");
+        return;
+      }
+      if (otpInput !== pendingOtp.code || email !== pendingOtp.email) {
+        alert("Mali ang 6-digit OTP o nagbago ang Gmail address.");
+        return;
+      }
+
+      const customerRecord = {
+        name,
+        phone,
+        email,
+        verified: true,
+        registeredAt: new Date().toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })
+      };
+
+      activeCustomer = customerRecord;
+      const existingIdx = registeredCustomers.findIndex(c => c.email === email);
+      if (existingIdx >= 0) {
+        registeredCustomers[existingIdx] = customerRecord;
+      } else {
+        registeredCustomers.unshift(customerRecord);
+      }
+
+      saveData();
+      renderActiveCustomerBox();
+      closeModal("customerRegModal");
+      alert("Verified na ang customer registration mo!");
+
+      if (typeof pendingActionAfterReg === "function") {
+        const runNext = pendingActionAfterReg;
+        pendingActionAfterReg = null;
+        runNext();
+      }
+    });
+
+    function ensureCustomerRegistered(nextAction) {
+      if (activeCustomer && activeCustomer.verified && activeCustomer.name && activeCustomer.phone && activeCustomer.email) {
+        return true;
+      }
+      alert("Mag-register muna ng Pangalan, Number, at Gmail (with OTP) bago magpatuloy.");
+      openCustomerRegModal(nextAction);
+      return false;
+    }
+
+    function updateOrderLogCount() {
+      const btn = document.getElementById("orderLogBtn");
+      if (btn) {
+        btn.textContent = sellerUnlocked ? `Orders (${orderLogs.length})` : `🔒 Orders (${orderLogs.length})`;
+      }
+    }
+
+    function setImagePreview(dataUrl) {
+      currentDraftImage = dataUrl || "";
+      const box = document.getElementById("invPreviewBox");
+      const img = document.getElementById("invPreviewImg");
+      if (currentDraftImage) {
+        img.src = currentDraftImage;
+        box.classList.add("show");
+      } else {
+        img.src = "";
+        box.classList.remove("show");
+      }
+    }
+
+    function clearSelectedImage() {
+      document.getElementById("invImageFile").value = "";
+      setImagePreview("");
+    }
+
+    function compressGalleryFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("invImageFile").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressGalleryFile(file);
+        setImagePreview(compressed);
+      } catch (_) {
+        alert("Hindi mabasa ang napiling larawan. Subukan ang ibang photo sa gallery.");
+      }
+    });
+
+    function animeFallbackArt(character) {
+      const initial = (character || "CM").trim().slice(0, 2).toUpperCase();
+      return `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%, rgba(255,106,0,0.22), #101015 72%);">
+        <div style="width:56px;height:56px;border-radius:14px;border:2px solid #ff6a00;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#ff8c24;box-shadow:0 0 18px rgba(255,106,0,0.25);">${initial}</div>
+        <div style="margin-top:8px;font-size:10px;letter-spacing:1.4px;color:#a1a1aa;text-transform:uppercase;">CosplayMall Anime Line</div>
+      </div>`;
+    }
+
+    function updateSellerUI() {
+      const btn = document.getElementById("sellerToggleBtn");
+      const hint = document.getElementById("modeHint");
+      if (sellerMode && sellerUnlocked) {
+        btn.textContent = "Seller: ON";
+        btn.classList.add("active-mode");
+        hint.innerHTML = `Seller Controls Active • <a href="#" onclick="event.preventDefault();openPaymentSettings();" style="color:#ff8c24;text-decoration:underline;">Accounts & Chat</a> • <a href="#" onclick="event.preventDefault();lockSellerSession();" style="color:#f87171;text-decoration:underline;">Lock Seller</a>`;
+      } else {
+        btn.textContent = sellerUnlocked ? "Seller: OFF" : "🔒 Seller: OFF";
+        btn.classList.remove("active-mode");
+        hint.textContent = "Buyer Catalog View";
+      }
+      updateOrderLogCount();
+    }
+
+    function toggleSellerMode() {
+      if (!sellerMode) {
+        if (!verifySellerPin()) return;
+        sellerMode = true;
+      } else {
+        sellerMode = false;
+      }
+      updateSellerUI();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("catalogGrid");
       grid.innerHTML = "";
-      items.forEach(item => {
+
+      const filtered = inventory.filter(item => {
+        const matchType = activeFilter === "All" || item.type === activeFilter;
+        const matchQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.character.toLowerCase().includes(q) ||
+          (item.note || "").toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      document.getElementById("catalogCount").textContent =
+        `${filtered.length} Cosplay Listing${filtered.length === 1 ? "" : "s"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="box"><p style="color:#a1a1aa;text-align:center;">Walang tumugmang cosplay item. I-tap ang <b>+ Add Item</b> para maglagay ng bagong inventory.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isPreorder = item.type === "Pre-Order";
+        const outOfStock = Number(item.qty) <= 0;
         const card = document.createElement("div");
-        card.className = "card";
-        card.onclick = () => openDetail(item);
-        const visual = item.image ? `<img src="${item.image}" alt="${item.title}" />` : item.svg;
+        card.className = "product-card";
+
+        const visual = item.image
+          ? `<img src="${item.image}" alt="${item.name}" />`
+          : animeFallbackArt(item.character);
+
+        const safeLabel = `${item.name} (${item.character})`.replace(/'/g, "\\'");
+
         card.innerHTML = `
-          <div class="card-diagram">${visual}</div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="tag">${item.category}</span>
-              ${item.isOnline ? `<span class="online-pill">🌐 Online Blueprint</span>` : `<span class="difficulty">${item.difficulty || "Guide"}</span>`}
+          <div class="product-visual">
+            ${visual}
+            <span class="status-chip ${isPreorder ? "chip-preorder" : "chip-instock"}">${item.type}</span>
+            <span class="qty-chip">Qty: ${item.qty}</span>
+          </div>
+          <div class="product-body">
+            <div class="anime-title">✦ ${item.character}</div>
+            <h3>${item.name}</h3>
+            <p class="product-desc">${item.note || "Complete character cosplay outfit."}</p>
+            <div class="meta-row">
+              <span class="price">₱${Number(item.price).toLocaleString()}</span>
+              <span class="lead-time">⏱ ${item.leadTime}</span>
             </div>
-            <h2>${item.title}</h2>
-            <p>${item.summary}</p>
+            <div class="card-btns">
+              <button class="order-btn" ${outOfStock ? "disabled" : ""} onclick="openOrderModal(${item.id})">
+                ${outOfStock ? "Sold Out" : (isPreorder ? "Pre-Order Now" : "Order Now")}
+              </button>
+              <button class="inquire-btn" onclick="openInquiryModal('${safeLabel}')">💬 Inquire</button>
+              ${(sellerMode && sellerUnlocked) ? `
+                <button class="edit-btn" onclick="openEditModal(${item.id})">Edit</button>
+                <button class="del-btn" onclick="deleteItem(${item.id})">Delete</button>
+              ` : ""}
+            </div>
           </div>
         `;
         grid.appendChild(card);
       });
     }
 
-    function runSearch(query) {
-      const q = (query || "").trim();
-      if (!q) {
-        const filtered = blueprints.filter(b => activeCategory === "All" || b.category === activeCategory);
-        document.getElementById("resultCount").textContent = `${filtered.length} Saved Blueprints`;
-        renderCards(filtered);
-        return;
-      }
-
-      const localMatches = blueprints.filter(b =>
-        b.title.toLowerCase().includes(q.toLowerCase()) ||
-        b.summary.toLowerCase().includes(q.toLowerCase())
-      );
-
-      const qEnc = encodeURIComponent(q);
-      const onlineBlueprint = {
-        id: "online_" + Date.now(),
-        title: `${q} — Simplified Blueprint & Guide`,
-        category: "Online Search",
-        isOnline: true,
-        summary: `Simplified overview, diagram links, and build references for "${q}" across DIY and technical sources.`,
-        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="35" y="18" width="150" height="64" rx="8" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/><circle cx="110" cy="50" r="14" stroke="#34d399" stroke-width="2"/></svg>`,
-        queryText: q,
-        links: [
-          { label: `🛠️ DIY Build Steps on Instructables (${q})`, url: `https://www.instructables.com/search/?q=${qEnc}` },
-          { label: `🔧 Parts & Teardown on iFixit (${q})`, url: `https://www.ifixit.com/Search?query=${qEnc}` },
-          { label: `🖼️ Diagrams & Blueprints on Google (${q})`, url: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q + " blueprint diagram")}` }
-        ]
-      };
-
-      const results = [...localMatches, onlineBlueprint];
-      document.getElementById("resultCount").textContent = `${results.length} Results for "${q}"`;
-      renderCards(results);
+    function openInquiryModal(itemLabel) {
+      if (!ensureCustomerRegistered(() => openInquiryModal(itemLabel))) return;
+      document.getElementById("inqName").value = activeCustomer ? activeCustomer.name : "";
+      document.getElementById("inqContact").value = activeCustomer ? `${activeCustomer.phone} | ${activeCustomer.email}` : "";
+      document.getElementById("inqItem").value = itemLabel || "";
+      document.getElementById("inquiryModal").classList.add("open");
     }
 
-    function openDetail(item) {
-      document.getElementById("modalTitle").textContent = item.title;
-      const body = document.getElementById("modalBody");
+    function buildInquiryPayload() {
+      const name = document.getElementById("inqName").value.trim() || (activeCustomer && activeCustomer.name) || "Cosplay Buyer";
+      const topic = document.getElementById("inqItem").value.trim() || "General Cosplay Inquiry";
+      const contact = document.getElementById("inqContact").value.trim() || (activeCustomer ? `${activeCustomer.phone} | ${activeCustomer.email}` : "Not provided");
+      const msg = document.getElementById("inqMessage").value.trim() || "Hi! I would like to inquire about a cosplay outfit.";
+      return {
+        subject: `CosplayMall Inquiry: ${topic}`,
+        body: `COSPLAYMALL CUSTOMER INQUIRY\nFrom: ${name}\nContact: ${contact}\nCostume / Topic: ${topic}\n\nMessage:\n${msg}`
+      };
+    }
 
-      if (item.isOnline) {
-        body.innerHTML = `
-          <div class="info-block">
-            <h3>⚡ How to Simplify "${item.queryText}"</h3>
-            <div class="step-item"><div class="step-num">1</div><div><p>Identify the core function and power/input source of ${item.queryText}.</p></div></div>
-            <div class="step-item"><div class="step-num">2</div><div><p>List basic components, tools, and safety precautions before assembling.</p></div></div>
-            <div class="step-item"><div class="step-num">3</div><div><p>Follow a step-by-step build guide or diagram and test one module at a time.</p></div></div>
+    function sendEmailInquiry() {
+      const payload = buildInquiryPayload();
+      const mailto = `mailto:${encodeURIComponent(payments.email)}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      window.location.href = mailto;
+    }
+
+    function sendSmsInquiry() {
+      const payload = buildInquiryPayload();
+      const smsUri = `sms:${encodeURIComponent(payments.sms)}?body=${encodeURIComponent(payload.body)}`;
+      window.location.href = smsUri;
+    }
+
+    function openDirectChat() {
+      const payload = buildInquiryPayload();
+      navigator.clipboard?.writeText(payload.body).catch(() => {});
+      const targetUrl = payments.chatUrl && payments.chatUrl.startsWith("http") ? payments.chatUrl : "https://m.me/";
+      window.open(targetUrl, "_blank", "noopener");
+    }
+
+    function copyInquiryText() {
+      const payload = buildInquiryPayload();
+      navigator.clipboard?.writeText(payload.body).catch(() => {});
+      alert("Na-copy na ang inquiry message!");
+    }
+
+    function openOrderModal(id) {
+      if (!ensureCustomerRegistered(() => openOrderModal(id))) return;
+      const item = inventory.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("orderModalTitle").textContent = item.character;
+      const body = document.getElementById("orderModalBody");
+
+      body.innerHTML = `
+        <div class="box">
+          <h3>Outfit Details</h3>
+          <p style="font-size:16px;font-weight:800;margin-bottom:4px;">${item.name}</p>
+          <p style="font-size:13px;color:#ff8c24;font-weight:700;">₱${Number(item.price).toLocaleString()} each • Available Stock: ${item.qty}</p>
+          <p style="font-size:12px;color:#fbbf24;margin-top:4px;">⏱ Completion / Pre-order Time: ${item.leadTime}</p>
+        </div>
+
+        <form id="orderForm" class="box">
+          <h3>Buyer Order & Payment Method</h3>
+          <div class="form-group">
+            <label>Buyer Name / Cosplay Alias</label>
+            <input type="text" id="buyerName" value="${activeCustomer ? activeCustomer.name : ""}" placeholder="e.g., Kenji / @kenji.cos" required />
           </div>
-          <div class="info-block">
-            <h3>🌐 Open Online Blueprints & Pictures</h3>
-            <div class="ext-links">
-              ${item.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+          <div class="form-group">
+            <label>Buyer Contact (Number & Gmail)</label>
+            <input type="text" id="buyerContact" value="${activeCustomer ? `${activeCustomer.phone} | ${activeCustomer.email}` : ""}" required />
+          </div>
+          <div class="form-group">
+            <label>Size & Quantity</label>
+            <div style="display:grid;grid-template-columns:1fr 100px;gap:8px;">
+              <input type="text" id="buyerSize" placeholder="e.g., Medium (M)" required />
+              <input type="number" id="buyerQty" min="1" max="${item.qty}" value="1" required />
             </div>
           </div>
-        `;
-      } else {
-        body.innerHTML = `
-          <div class="info-block">
-            <h3>⚡ Simplified Explanation</h3>
-            <p>${item.summary}</p>
+          <div class="form-group">
+            <label>Delivery Address / Meetup Area</label>
+            <input type="text" id="buyerAddress" placeholder="City / Province / Address" required />
           </div>
-          <div class="info-block">
-            <h3>📐 Steps</h3>
-            ${(item.steps || []).map((s, i) => `
-              <div class="step-item">
-                <div class="step-num">${i + 1}</div>
-                <div><h4>${s.title}</h4><p>${s.text}</p></div>
-              </div>
-            `).join("")}
+          <div class="form-group">
+            <label>Payment Method</label>
+            <select id="payMethod" onchange="updatePayPreview()">
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="GoTyme Bank">GoTyme Bank</option>
+            </select>
+          </div>
+          <div class="payment-details" id="payPreview"></div>
+          <button type="submit" class="submit-orange" style="margin-top:12px;">Save Order to Log & Deduct Stock</button>
+        </form>
+
+        <div id="receiptContainer"></div>
+      `;
+
+      updatePayPreview();
+      document.getElementById("orderForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const bName = document.getElementById("buyerName").value.trim();
+        const bContact = document.getElementById("buyerContact").value.trim();
+        const bSize = document.getElementById("buyerSize").value.trim();
+        const bQty = Math.min(Number(document.getElementById("buyerQty").value) || 1, Number(item.qty));
+        const bAddr = document.getElementById("buyerAddress").value.trim();
+        const method = document.getElementById("payMethod").value;
+        const total = Number(item.price) * bQty;
+
+        item.qty = Math.max(0, Number(item.qty) - bQty);
+
+        const summaryText =
+`COSPLAYMALL ORDER SUMMARY
+Item: ${item.name} (${item.character})
+Type: ${item.type} (${item.leadTime})
+Size & Qty: ${bSize} x ${bQty}
+Total Amount: ₱${total.toLocaleString()}
+Payment Method: ${method}
+Buyer: ${bName}
+Contact: ${bContact}
+Address: ${bAddr}`;
+
+        const newOrder = {
+          id: Date.now(),
+          createdAt: new Date().toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" }),
+          status: "Pending Payment",
+          summary: summaryText
+        };
+
+        orderLogs.unshift(newOrder);
+        saveData();
+        renderCatalog();
+
+        document.getElementById("receiptContainer").innerHTML = `
+          <div class="box">
+            <h3>Saved to Order Log (Stock Updated)</h3>
+            <div class="order-receipt" id="receiptText">${summaryText}</div>
+            <button class="copy-btn" onclick="copyTextById('receiptText')">Copy Order Summary</button>
           </div>
         `;
-      }
-      document.getElementById("detailModal").classList.add("open");
+      });
+
+      document.getElementById("orderModal").classList.add("open");
     }
 
-    function openAddModal() { document.getElementById("addModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openOrderLogModal() {
+      if (!verifySellerPin()) return;
+      updateSellerUI();
+      const body = document.getElementById("orderLogBody");
 
-    document.getElementById("searchForm").addEventListener("submit", e => {
+      const customersHtml = `
+        <div class="box">
+          <h3>Registered Customers (${registeredCustomers.length})</h3>
+          ${registeredCustomers.length === 0
+            ? `<p style="font-size:12px;color:#a1a1aa;">Wala pang verified customer registration.</p>`
+            : registeredCustomers.map(c => `
+              <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;">
+                <b>${c.name}</b> • ${c.phone}<br>
+                <span style="color:#ff8c24;">${c.email}</span> • <span style="color:#a1a1aa;">${c.registeredAt}</span>
+              </div>
+            `).join("")}
+        </div>
+      `;
+
+      const ordersHtml = orderLogs.length === 0
+        ? `<div class="box"><p style="color:#a1a1aa;text-align:center;">Wala pang naka-log na order. Kapag nag-submit ng order ang buyer, lalabas dito ang listahan.</p></div>`
+        : orderLogs.map(ord => {
+            const isPaid = ord.status === "Paid / Confirmed";
+            return `
+              <div class="log-card">
+                <div class="log-top">
+                  <span class="log-date">🕒 ${ord.createdAt}</span>
+                  <button class="badge-status ${isPaid ? "badge-paid" : "badge-pending"}" onclick="toggleOrderStatus(${ord.id})">
+                    ${ord.status} (Tap to switch)
+                  </button>
+                </div>
+                <div class="log-details" id="log-txt-${ord.id}">${ord.summary}</div>
+                <div class="log-actions">
+                  <button class="edit-btn" onclick="copyTextById('log-txt-${ord.id}')">Copy Summary</button>
+                  <button class="del-btn" onclick="deleteOrderLog(${ord.id})">Remove</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      body.innerHTML = customersHtml + ordersHtml;
+      document.getElementById("orderLogModal").classList.add("open");
+    }
+
+    function toggleOrderStatus(orderId) {
+      if (!verifySellerPin()) return;
+      orderLogs = orderLogs.map(o => {
+        if (o.id !== orderId) return o;
+        return { ...o, status: o.status === "Paid / Confirmed" ? "Pending Payment" : "Paid / Confirmed" };
+      });
+      saveData();
+      openOrderLogModal();
+    }
+
+    function deleteOrderLog(orderId) {
+      if (!verifySellerPin()) return;
+      orderLogs = orderLogs.filter(o => o.id !== orderId);
+      saveData();
+      openOrderLogModal();
+    }
+
+    function clearOrderLog() {
+      if (!verifySellerPin()) return;
+      if (!confirm("Burahin ang lahat ng entries sa Order Log?")) return;
+      orderLogs = [];
+      saveData();
+      openOrderLogModal();
+    }
+
+    function updatePayPreview() {
+      const method = document.getElementById("payMethod")?.value;
+      const box = document.getElementById("payPreview");
+      if (!box || !method) return;
+      if (method === "GCash") box.textContent = "GCash Number:\n" + payments.gcash;
+      if (method === "Maya") box.textContent = "Maya Number:\n" + payments.maya;
+      if (method === "GoTyme Bank") box.textContent = "GoTyme Bank:\n" + payments.bank;
+    }
+
+    function copyTextById(elId) {
+      const txt = document.getElementById(elId)?.textContent;
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      alert("Na-copy na ang Order Summary!");
+    }
+
+    function openAddModal() {
+      if (!verifySellerPin()) return;
+      sellerMode = true;
+      updateSellerUI();
+      renderCatalog();
+      document.getElementById("invModalTitle").textContent = "Add Manual Inventory";
+      document.getElementById("inventoryForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("invQty").value = "5";
+      setImagePreview("");
+      document.getElementById("inventoryModal").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      if (!verifySellerPin()) return;
+      const item = inventory.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("invModalTitle").textContent = "Edit Cosplay Inventory";
+      document.getElementById("editId").value = item.id;
+      document.getElementById("invName").value = item.name;
+      document.getElementById("invCharacter").value = item.character;
+      document.getElementById("invPrice").value = item.price;
+      document.getElementById("invQty").value = item.qty;
+      document.getElementById("invType").value = item.type;
+      document.getElementById("invLeadTime").value = item.leadTime;
+      document.getElementById("invNote").value = item.note || "";
+      document.getElementById("invImageFile").value = "";
+      setImagePreview(item.image || "");
+      document.getElementById("inventoryModal").classList.add("open");
+    }
+
+    function deleteItem(id) {
+      if (!verifySellerPin()) return;
+      inventory = inventory.filter(x => x.id !== id);
+      saveData();
+      renderCatalog();
+    }
+
+    document.getElementById("inventoryForm").addEventListener("submit", e => {
       e.preventDefault();
-      runSearch(document.getElementById("searchInput").value);
+      if (!verifySellerPin()) return;
+      const editId = document.getElementById("editId").value;
+      const previousInventory = inventory.slice();
+
+      const entry = {
+        id: editId ? Number(editId) : Date.now(),
+        name: document.getElementById("invName").value.trim(),
+        character: document.getElementById("invCharacter").value.trim(),
+        price: Number(document.getElementById("invPrice").value) || 0,
+        qty: Math.max(0, Number(document.getElementById("invQty").value) || 0),
+        type: document.getElementById("invType").value,
+        leadTime: document.getElementById("invLeadTime").value.trim(),
+        note: document.getElementById("invNote").value.trim(),
+        image: currentDraftImage
+      };
+
+      if (editId) {
+        inventory = inventory.map(x => (x.id === Number(editId) ? entry : x));
+      } else {
+        inventory.unshift(entry);
+      }
+
+      if (!saveData()) {
+        inventory = previousInventory;
+        return;
+      }
+      closeModal("inventoryModal");
+      renderCatalog();
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
-      runSearch(e.target.value);
+    function openPaymentSettings() {
+      if (!verifySellerPin()) return;
+      document.getElementById("payGcash").value = payments.gcash;
+      document.getElementById("payMaya").value = payments.maya;
+      document.getElementById("payBank").value = payments.bank;
+      document.getElementById("payEmail").value = payments.email;
+      document.getElementById("payChatUrl").value = payments.chatUrl;
+      document.getElementById("paySms").value = payments.sms;
+      document.getElementById("paymentSettingsModal").classList.add("open");
+    }
+
+    document.getElementById("paymentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!verifySellerPin()) return;
+      payments = {
+        gcash: document.getElementById("payGcash").value.trim(),
+        maya: document.getElementById("payMaya").value.trim(),
+        bank: document.getElementById("payBank").value.trim(),
+        email: document.getElementById("payEmail").value.trim(),
+        chatUrl: document.getElementById("payChatUrl").value.trim(),
+        sms: document.getElementById("paySms").value.trim()
+      };
+      saveData();
+      closeModal("paymentSettingsModal");
+      alert("Na-save na ang Payment at Inquiry details mo!");
     });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
 
     document.querySelectorAll(".pill").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
-        document.getElementById("searchInput").value = "";
-        runSearch("");
+        activeFilter = btn.dataset.filter;
+        renderCatalog();
       });
-    });
-
-    document.getElementById("addForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const title = document.getElementById("newTitle").value.trim();
-      const category = document.getElementById("newCategory").value;
-      const difficulty = document.getElementById("newDifficulty").value;
-      const summary = document.getElementById("newSummary").value.trim();
-      const steps = document.getElementById("newSteps").value.split("\n").filter(Boolean).map((text, i) => ({ title: `Step ${i+1}`, text }));
-      blueprints.unshift({
-        id: Date.now(), title, category, difficulty, summary,
-        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="45" y="20" width="130" height="60" rx="8" stroke="#38bdf8" stroke-width="2"/></svg>`,
-        steps
-      });
-      localStorage.setItem("builder_blueprints_v3", JSON.stringify(blueprints));
-      document.getElementById("addForm").reset();
-      closeModal("addModal");
-      runSearch("");
     });
 
     if ("serviceWorker" in navigator) {
@@ -409,7 +1727,7 @@
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.style.display = "block";
+      installBtn.style.display = "inline-block";
     });
     installBtn.addEventListener("click", async () => {
       if (!deferredPrompt) return;
@@ -419,7 +1737,9 @@
       installBtn.style.display = "none";
     });
 
-    runSearch("");
+    updateCustomerRegButton();
+    updateSellerUI();
+    renderCatalog();
   </script>
 </body>
 </html>
