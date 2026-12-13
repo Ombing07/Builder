@@ -1,0 +1,18 @@
+{
+  "name": "Builder",
+  "short_name": "Builder",
+  "description": "Simplified blueprints, diagrams, and step-by-step guides for devices, machines, and science experiments.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230b1120'/%3E%3Crect x='36' y='36' width='440' height='440' rx='90' fill='none' stroke='%2338bdf8' stroke-width='18'/%3E%3Cpath d='M165 365L256 140L347 365M195 295H317' stroke='%2338bdf8' stroke-width='38' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
