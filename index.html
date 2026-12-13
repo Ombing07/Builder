@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Builder - Simplified blueprints, diagrams, and step-by-step guides for machines, devices, and science experiments." />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="description" content="Builder - Online simplified blueprints, diagrams, and step-by-step guides for devices, machines, and science experiments." />
   <title>Builder</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230ea5e9'/><path d='M30 70L50 25L70 70M38 55H62' stroke='%230f172a' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2338bdf8'/><path d='M30 70L50 25L70 70M38 55H62' stroke='%230b1120' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -34,15 +34,14 @@
       background-color: var(--bg-primary);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 80px;
+      padding-bottom: 85px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
@@ -77,7 +76,6 @@
     .brand h1 {
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.4px;
     }
 
     .brand span {
@@ -101,10 +99,16 @@
       cursor: pointer;
     }
 
-    /* Search */
+    /* Search Bar with Online Button */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .search-box {
       position: relative;
-      margin-bottom: 10px;
+      flex: 1;
     }
 
     .search-box input {
@@ -112,7 +116,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 11px 14px 11px 38px;
+      padding: 11px 12px 11px 36px;
       border-radius: 10px;
       font-size: 14px;
       outline: none;
@@ -124,14 +128,25 @@
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 14px;
     }
 
-    /* Filter Pills */
+    .search-btn {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .filters {
       display: flex;
       gap: 8px;
@@ -152,7 +167,6 @@
       font-size: 13px;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .pill.active {
@@ -162,7 +176,6 @@
       border-color: var(--accent);
     }
 
-    /* Main Container */
     main {
       padding: 16px;
       max-width: 720px;
@@ -175,9 +188,17 @@
       letter-spacing: 1px;
       color: var(--text-muted);
       margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Blueprint Cards */
+    .status-badge {
+      color: var(--success);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
     .grid {
       display: grid;
       gap: 14px;
@@ -203,12 +224,20 @@
         linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
         linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
       background-size: 18px 18px;
-      height: 150px;
+      height: 165px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-bottom: 1px solid var(--border);
-      padding: 12px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .card-diagram img {
+      max-height: 145px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
     .card-body {
@@ -235,6 +264,14 @@
       border-radius: 6px;
     }
 
+    .online-pill {
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
     .card h2 {
       font-size: 17px;
       margin-bottom: 6px;
@@ -243,9 +280,20 @@
     .card p {
       font-size: 13px;
       color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    /* Detail Modal */
+    .loader {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* Modals */
     .modal {
       display: none;
       position: fixed;
@@ -297,9 +345,16 @@
       background-size: 20px 20px;
       border: 1px solid var(--accent);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
       text-align: center;
+    }
+
+    .blueprint-box img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      object-fit: contain;
     }
 
     .blueprint-caption {
@@ -321,9 +376,6 @@
       font-size: 15px;
       color: var(--accent);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .materials-list {
@@ -335,7 +387,7 @@
     .materials-list li {
       font-size: 14px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
     }
 
@@ -382,7 +434,25 @@
       color: var(--text-muted);
     }
 
-    /* Floating Add Custom Blueprint Button */
+    .ext-links {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ext-link {
+      display: block;
+      text-align: center;
+      background: var(--bg-elevated);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .fab {
       position: fixed;
       bottom: 20px;
@@ -399,7 +469,6 @@
       z-index: 40;
     }
 
-    /* Add Blueprint Form */
     .form-group {
       margin-bottom: 12px;
     }
@@ -442,21 +511,22 @@
     <div class="header-top">
       <div class="brand">
         <div class="brand-icon">B</div>
-        <div>
-          <h1>Builder</h1>
-        </div>
-        <span>BLUEPRINTS</span>
+        <h1>Builder</h1>
+        <span>ONLINE + OFFLINE</span>
       </div>
       <button id="installBtn">Install App</button>
     </div>
 
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search devices, machines, experiments..." />
-    </div>
+    <form class="search-row" id="searchForm">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search any device, machine, or experiment..." />
+      </div>
+      <button type="submit" class="search-btn">Search</button>
+    </form>
 
     <div class="filters" id="filterBar">
-      <button class="pill active" data-cat="All">All</button>
+      <button class="pill active" data-cat="All">Featured</button>
       <button class="pill" data-cat="Machines">Machines</button>
       <button class="pill" data-cat="Devices">Devices</button>
       <button class="pill" data-cat="Science">Science Experiments</button>
@@ -464,7 +534,10 @@
   </header>
 
   <main>
-    <div class="section-label" id="resultCount">Simplified Technical Blueprints</div>
+    <div class="section-label">
+      <span id="resultCount">Simplified Technical Blueprints</span>
+      <span class="status-badge" id="netStatus">● ONLINE READY</span>
+    </div>
     <div class="grid" id="blueprintGrid"></div>
   </main>
 
@@ -474,7 +547,7 @@
   <div class="modal" id="detailModal">
     <div class="modal-header">
       <button class="back-btn" onclick="closeModal('detailModal')">← Back</button>
-      <h2 id="modalTitle" style="font-size: 16px;">Blueprint</h2>
+      <h2 id="modalTitle" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Blueprint</h2>
     </div>
     <div class="modal-content" id="modalBody"></div>
   </div>
@@ -517,4 +590,87 @@
         </div>
         <div class="form-group">
           <label>Simplified Steps (one step per line)</label>
-          <textarea id="newSteps" rows="4" placeholder="Connect positive wire to diode&#10;Solder output to USB boost converter
+          <textarea id="newSteps" rows="4" placeholder="Connect positive wire to diode&#10;Solder output to USB boost converter&#10;Test voltage in sunlight" required></textarea>
+        </div>
+        <button type="submit" class="save-btn">Save Blueprint to Device</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultBlueprints = [
+      {
+        id: 1,
+        title: "Homopolar Electric Motor",
+        category: "Machines",
+        difficulty: "Beginner",
+        summary: "The simplest electric motor in the world. It converts electrical energy directly into rotational motion using a battery, a neodymium magnet, and a single copper wire.",
+        caption: "FIG 1.1 — LORENTZ FORCE ROTATION SCHEMATIC",
+        svg: `<svg width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="105" y="30" width="30" height="55" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
+          <rect x="113" y="24" width="14" height="6" fill="#38bdf8"/>
+          <rect x="98" y="85" width="44" height="12" rx="2" stroke="#34d399" stroke-width="2" fill="#064e3b"/>
+          <path d="M120 24 C75 24, 75 91, 98 91" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M120 24 C165 24, 165 91, 142 91" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="152" y="45" fill="#94a3b8" font-size="10" font-family="monospace">Copper Wire</text>
+          <text x="150" y="95" fill="#34d399" font-size="10" font-family="monospace">Magnet</text>
+          <text x="45" y="60" fill="#38bdf8" font-size="10" font-family="monospace">AA Cell</text>
+        </svg>`,
+        materials: [
+          "1x AA Alkaline Battery (1.5V)",
+          "1x Disc Neodymium Magnet (same diameter as battery)",
+          "20cm Bare Copper Wire (18-20 gauge)",
+          "Pliers for shaping wire"
+        ],
+        steps: [
+          { title: "Attach the Magnet", text: "Stick the flat neodymium magnet onto the negative (flat) bottom end of the AA battery." },
+          { title: "Shape the Copper Frame", text: "Bend the middle of the copper wire into a small point so it balances on the positive battery terminal, with two arms curving down to touch the magnet." },
+          { title: "Complete the Circuit", text: "Rest the top point on the positive terminal and let the bottom ends lightly brush the side of the magnet. Current flows and spins the wire." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Hydraulic Cardboard Lift",
+        category: "Machines",
+        difficulty: "Beginner",
+        summary: "Demonstrates Pascal's Principle: water cannot be compressed, so pushing a small syringe transfers force through tubing to lift a heavy platform with a larger syringe.",
+        caption: "FIG 2.1 — INCOMPRESSIBLE FLUID ACTUATOR",
+        svg: `<svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="55" width="45" height="22" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="10" y1="66" x2="42" y2="66" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="42" y="57" width="26" height="18" fill="rgba(56,189,248,0.3)"/>
+          <path d="M70 66 Q120 105 185 88" stroke="#38bdf8" stroke-width="3" fill="none"/>
+          <rect x="175" y="45" width="24" height="45" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="187" y1="22" x2="187" y2="62" stroke="#34d399" stroke-width="3"/>
+          <rect x="155" y="16" width="64" height="6" fill="#34d399"/>
+          <text x="18" y="45" fill="#94a3b8" font-size="10" font-family="monospace">Input</text>
+          <text x="165" y="12" fill="#34d399" font-size="10" font-family="monospace">Lift Platform</text>
+        </svg>`,
+        materials: [
+          "2x Plastic Syringes (10ml and 20ml)",
+          "30cm Clear Aquarium Vinyl Tubing",
+          "Heavy Cardboard & Popsicle Sticks",
+          "Hot Glue & Water"
+        ],
+        steps: [
+          { title: "Fill Fluid Line", text: "Fill the tubing and both syringes completely with water, pushing out all air bubbles so there is zero sponge effect." },
+          { title: "Build Scissor Frame", text: "Cross two pairs of popsicle sticks in an 'X' shape and pin the centers so they pivot smoothly." },
+          { title: "Mount Actuator", text: "Glue the large syringe vertically beneath the scissor frame and push the small syringe to raise the platform." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Peltier Thermoelectric Cooler",
+        category: "Devices",
+        difficulty: "Intermediate",
+        summary: "A solid-state mini fridge with no moving refrigerant. Applying 12V DC electricity to a Peltier junction pumps heat from one ceramic plate to the other.",
+        caption: "FIG 3.1 — SOLID-STATE HEAT PUMP ASSEMBLY",
+        svg: `<svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="70" y="25" width="120" height="14" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="85" y="39" width="90" height="10" fill="#f8fafc" stroke="#94a3b8"/>
+          <rect x="65" y="49" width="130" height="28" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="80" y1="49" x2="80" y2="77" stroke="#fbbf24"/>
+          <line x1="100" y1="49" x2="100" y2="77" stroke="#fbbf24"/>
+          <line x1="120" y1="49" x2="120" y2="77" stroke="#fbbf24"/>
+          <line x1="140" y1="49" x2="140" y2="77" stroke="#fbbf24"/>
+          <line x1="1
