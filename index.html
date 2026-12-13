@@ -4,10 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
-  <meta name="description" content="Builder - Online simplified blueprints, diagrams, and step-by-step guides for devices, machines, and science experiments." />
   <title>Builder</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2338bdf8'/><path d='M30 70L50 25L70 70M38 55H62' stroke='%230b1120' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -21,492 +19,131 @@
       --success: #34d399;
       --warning: #fbbf24;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-primary);
+      background: var(--bg-primary);
       color: var(--text-main);
       line-height: 1.5;
       padding-bottom: 85px;
     }
-
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      background: var(--accent);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0b1120;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .brand span {
-      font-size: 11px;
-      color: var(--accent);
-      background: var(--accent-glow);
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    #installBtn {
-      display: none;
-      background: var(--accent);
-      color: #0b1120;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Search Bar with Online Button */
-    .search-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 11px 12px 11px 36px;
-      border-radius: 10px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .search-btn {
-      background: var(--accent);
-      color: #0b1120;
-      border: none;
-      padding: 0 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .pill.active {
-      background: var(--accent);
-      color: #0b1120;
-      font-weight: 600;
-      border-color: var(--accent);
-    }
-
-    main {
-      padding: 16px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .status-badge {
-      color: var(--success);
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .card:active {
-      transform: scale(0.985);
-      border-color: var(--accent);
-    }
-
-    .card-diagram {
-      background: #091326;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-      background-size: 18px 18px;
-      height: 165px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-      padding: 10px;
-      overflow: hidden;
-    }
-
-    .card-diagram img {
-      max-height: 145px;
-      max-width: 100%;
-      object-fit: contain;
-      border-radius: 8px;
-    }
-
-    .card-body {
-      padding: 14px;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 12px;
-    }
-
-    .tag {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .difficulty {
-      color: var(--warning);
-      background: rgba(251, 191, 36, 0.1);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .online-pill {
-      color: var(--success);
-      background: rgba(52, 211, 153, 0.12);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-
-    .card h2 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .loader {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--accent);
-      font-size: 14px;
-    }
-
-    /* Modals */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--bg-primary);
-      overflow-y: auto;
-      padding-bottom: 40px;
-    }
-
-    .modal.open {
-      display: block;
-    }
-
-    .modal-header {
-      position: sticky;
-      top: 0;
+      position: sticky; top: 0; z-index: 50;
       background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 10;
     }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; background: var(--accent); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      color: #0b1120; font-weight: 800; font-size: 18px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 700; }
+    .brand span {
+      font-size: 11px; color: var(--accent); background: var(--accent-glow);
+      padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    #installBtn {
+      display: none; background: var(--accent); color: #0b1120; border: none;
+      padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-box { position: relative; flex: 1; }
+    .search-box input {
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-main); padding: 11px 12px 11px 36px; border-radius: 10px; font-size: 14px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+    .search-btn {
+      background: var(--accent); color: #0b1120; border: none; padding: 0 16px;
+      border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
+    }
+    .filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #0b1120; font-weight: 600; border-color: var(--accent); }
+    main { padding: 16px; max-width: 720px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);
+      margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .status-badge { color: var(--success); font-size: 11px; font-weight: 600; }
+    .grid { display: grid; gap: 14px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; cursor: pointer;
+    }
+    .card-diagram {
+      background: #091326;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 18px 18px;
+      height: 150px; display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--border); padding: 10px; overflow: hidden;
+    }
+    .card-diagram img { max-height: 130px; max-width: 100%; object-fit: contain; border-radius: 8px; }
+    .card-body { padding: 14px; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; }
+    .tag { color: var(--accent); font-weight: 600; }
+    .difficulty { color: var(--warning); background: rgba(251, 191, 36, 0.1); padding: 2px 8px; border-radius: 6px; }
+    .online-pill { color: var(--success); background: rgba(52, 211, 153, 0.12); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .card h2 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--text-muted); }
 
+    .modal { display: none; position: fixed; inset: 0; z-index: 100; background: var(--bg-primary); overflow-y: auto; padding-bottom: 40px; }
+    .modal.open { display: block; }
+    .modal-header {
+      position: sticky; top: 0; background: rgba(11, 17, 32, 0.95);
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px; z-index: 10;
+    }
     .back-btn {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
+      background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; font-size: 14px; cursor: pointer;
     }
-
-    .modal-content {
-      padding: 16px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .blueprint-box {
-      background: #071021;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.1) 1px, transparent 1px);
-      background-size: 20px 20px;
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .blueprint-box img {
-      max-width: 100%;
-      max-height: 240px;
-      border-radius: 8px;
-      object-fit: contain;
-    }
-
-    .blueprint-caption {
-      font-size: 11px;
-      color: var(--accent);
-      margin-top: 8px;
-      font-family: monospace;
-    }
-
+    .modal-content { padding: 16px; max-width: 720px; margin: 0 auto; }
     .info-block {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 14px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px; margin-bottom: 14px;
     }
-
-    .info-block h3 {
-      font-size: 15px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .materials-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-
-    .materials-list li {
-      font-size: 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .materials-list li::before {
-      content: "▪";
-      color: var(--accent);
-    }
-
-    .step-item {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .step-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
+    .info-block h3 { font-size: 15px; color: var(--accent); margin-bottom: 10px; }
+    .step-item { display: flex; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .step-num {
-      min-width: 28px;
-      height: 28px;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
+      min-width: 26px; height: 26px; background: var(--accent-glow); border: 1px solid var(--accent);
+      color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12px;
     }
-
-    .step-text h4 {
-      font-size: 14px;
-      margin-bottom: 3px;
-    }
-
-    .step-text p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .ext-links {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .ext-links { display: grid; gap: 8px; margin-top: 8px; }
     .ext-link {
-      display: block;
-      text-align: center;
-      background: var(--bg-elevated);
-      color: var(--accent);
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
+      display: block; text-align: center; background: var(--bg-elevated); color: var(--accent);
+      text-decoration: none; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600;
     }
-
     .fab {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
-      color: #0b1120;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 18px;
-      font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
-      cursor: pointer;
-      z-index: 40;
+      position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #0b1120;
+      border: none; border-radius: 999px; padding: 13px 18px; font-weight: 700; font-size: 14px; cursor: pointer;
     }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
+      width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-main); padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
     }
-
     .save-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #0b1120;
-      border: none;
-      padding: 13px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 15px;
-      margin-top: 8px;
-      cursor: pointer;
+      width: 100%; background: var(--accent); color: #0b1120; border: none;
+      padding: 13px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-top: 8px; cursor: pointer;
     }
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-top">
       <div class="brand">
@@ -536,23 +173,21 @@
   <main>
     <div class="section-label">
       <span id="resultCount">Simplified Technical Blueprints</span>
-      <span class="status-badge" id="netStatus">● ONLINE READY</span>
+      <span class="status-badge">● ONLINE READY</span>
     </div>
     <div class="grid" id="blueprintGrid"></div>
   </main>
 
   <button class="fab" onclick="openAddModal()">+ Save Blueprint</button>
 
-  <!-- Blueprint Viewer Modal -->
   <div class="modal" id="detailModal">
     <div class="modal-header">
       <button class="back-btn" onclick="closeModal('detailModal')">← Back</button>
-      <h2 id="modalTitle" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Blueprint</h2>
+      <h2 id="modalTitle" style="font-size: 16px;">Blueprint</h2>
     </div>
     <div class="modal-content" id="modalBody"></div>
   </div>
 
-  <!-- Add Custom Blueprint Modal -->
   <div class="modal" id="addModal">
     <div class="modal-header">
       <button class="back-btn" onclick="closeModal('addModal')">← Cancel</button>
@@ -562,7 +197,7 @@
       <form id="addForm">
         <div class="form-group">
           <label>Project / Device Name</label>
-          <input type="text" id="newTitle" placeholder="e.g., DIY Solar Phone Charger" required />
+          <input type="text" id="newTitle" required />
         </div>
         <div class="form-group">
           <label>Category</label>
@@ -581,18 +216,18 @@
           </select>
         </div>
         <div class="form-group">
-          <label>How It Works (Simplified Explanation)</label>
-          <textarea id="newSummary" rows="3" placeholder="Explain the core principle in plain language..." required></textarea>
+          <label>How It Works</label>
+          <textarea id="newSummary" rows="3" required></textarea>
         </div>
         <div class="form-group">
           <label>Parts & Materials (comma separated)</label>
-          <input type="text" id="newMaterials" placeholder="6V Solar Panel, Diode, USB Boost Module, Wires" required />
+          <input type="text" id="newMaterials" required />
         </div>
         <div class="form-group">
-          <label>Simplified Steps (one step per line)</label>
-          <textarea id="newSteps" rows="4" placeholder="Connect positive wire to diode&#10;Solder output to USB boost converter&#10;Test voltage in sunlight" required></textarea>
+          <label>Steps (one per line)</label>
+          <textarea id="newSteps" rows="4" required></textarea>
         </div>
-        <button type="submit" class="save-btn">Save Blueprint to Device</button>
+        <button type="submit" class="save-btn">Save Blueprint</button>
       </form>
     </div>
   </div>
@@ -604,73 +239,187 @@
         title: "Homopolar Electric Motor",
         category: "Machines",
         difficulty: "Beginner",
-        summary: "The simplest electric motor in the world. It converts electrical energy directly into rotational motion using a battery, a neodymium magnet, and a single copper wire.",
-        caption: "FIG 1.1 — LORENTZ FORCE ROTATION SCHEMATIC",
-        svg: `<svg width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="105" y="30" width="30" height="55" rx="4" stroke="#38bdf8" stroke-width="2" fill="#0f172a"/>
-          <rect x="113" y="24" width="14" height="6" fill="#38bdf8"/>
-          <rect x="98" y="85" width="44" height="12" rx="2" stroke="#34d399" stroke-width="2" fill="#064e3b"/>
-          <path d="M120 24 C75 24, 75 91, 98 91" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M120 24 C165 24, 165 91, 142 91" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="152" y="45" fill="#94a3b8" font-size="10" font-family="monospace">Copper Wire</text>
-          <text x="150" y="95" fill="#34d399" font-size="10" font-family="monospace">Magnet</text>
-          <text x="45" y="60" fill="#38bdf8" font-size="10" font-family="monospace">AA Cell</text>
-        </svg>`,
-        materials: [
-          "1x AA Alkaline Battery (1.5V)",
-          "1x Disc Neodymium Magnet (same diameter as battery)",
-          "20cm Bare Copper Wire (18-20 gauge)",
-          "Pliers for shaping wire"
-        ],
+        summary: "Converts electrical energy into spinning motion using a battery, a magnet, and a copper wire.",
+        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="95" y="20" width="30" height="50" rx="4" stroke="#38bdf8" stroke-width="2"/><rect x="88" y="70" width="44" height="12" rx="2" stroke="#34d399" stroke-width="2"/><path d="M110 20 C70 20, 70 76, 88 76" stroke="#fbbf24" stroke-width="2.5"/><path d="M110 20 C150 20, 150 76, 132 76" stroke="#fbbf24" stroke-width="2.5"/></svg>`,
         steps: [
-          { title: "Attach the Magnet", text: "Stick the flat neodymium magnet onto the negative (flat) bottom end of the AA battery." },
-          { title: "Shape the Copper Frame", text: "Bend the middle of the copper wire into a small point so it balances on the positive battery terminal, with two arms curving down to touch the magnet." },
-          { title: "Complete the Circuit", text: "Rest the top point on the positive terminal and let the bottom ends lightly brush the side of the magnet. Current flows and spins the wire." }
+          { title: "Attach Magnet", text: "Place the magnet on the negative end of the battery." },
+          { title: "Shape Wire", text: "Bend copper wire to touch the top terminal and brush the magnet." }
         ]
       },
       {
         id: 2,
-        title: "Hydraulic Cardboard Lift",
+        title: "Hydraulic Lift",
         category: "Machines",
         difficulty: "Beginner",
-        summary: "Demonstrates Pascal's Principle: water cannot be compressed, so pushing a small syringe transfers force through tubing to lift a heavy platform with a larger syringe.",
-        caption: "FIG 2.1 — INCOMPRESSIBLE FLUID ACTUATOR",
-        svg: `<svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="25" y="55" width="45" height="22" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="10" y1="66" x2="42" y2="66" stroke="#fbbf24" stroke-width="3"/>
-          <rect x="42" y="57" width="26" height="18" fill="rgba(56,189,248,0.3)"/>
-          <path d="M70 66 Q120 105 185 88" stroke="#38bdf8" stroke-width="3" fill="none"/>
-          <rect x="175" y="45" width="24" height="45" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="187" y1="22" x2="187" y2="62" stroke="#34d399" stroke-width="3"/>
-          <rect x="155" y="16" width="64" height="6" fill="#34d399"/>
-          <text x="18" y="45" fill="#94a3b8" font-size="10" font-family="monospace">Input</text>
-          <text x="165" y="12" fill="#34d399" font-size="10" font-family="monospace">Lift Platform</text>
-        </svg>`,
-        materials: [
-          "2x Plastic Syringes (10ml and 20ml)",
-          "30cm Clear Aquarium Vinyl Tubing",
-          "Heavy Cardboard & Popsicle Sticks",
-          "Hot Glue & Water"
-        ],
+        summary: "Uses water-filled syringes and tubing to transfer force and lift a platform.",
+        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="25" y="45" width="45" height="20" stroke="#38bdf8" stroke-width="2"/><path d="M70 55 Q115 85 160 65" stroke="#38bdf8" stroke-width="3"/><rect x="150" y="30" width="24" height="40" stroke="#34d399" stroke-width="2"/></svg>`,
         steps: [
-          { title: "Fill Fluid Line", text: "Fill the tubing and both syringes completely with water, pushing out all air bubbles so there is zero sponge effect." },
-          { title: "Build Scissor Frame", text: "Cross two pairs of popsicle sticks in an 'X' shape and pin the centers so they pivot smoothly." },
-          { title: "Mount Actuator", text: "Glue the large syringe vertically beneath the scissor frame and push the small syringe to raise the platform." }
+          { title: "Fill with Water", text: "Remove air bubbles from syringes and tubing." },
+          { title: "Connect Lift", text: "Push the small syringe to raise the platform." }
         ]
-      },
-      {
-        id: 3,
-        title: "Peltier Thermoelectric Cooler",
-        category: "Devices",
-        difficulty: "Intermediate",
-        summary: "A solid-state mini fridge with no moving refrigerant. Applying 12V DC electricity to a Peltier junction pumps heat from one ceramic plate to the other.",
-        caption: "FIG 3.1 — SOLID-STATE HEAT PUMP ASSEMBLY",
-        svg: `<svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="70" y="25" width="120" height="14" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
-          <rect x="85" y="39" width="90" height="10" fill="#f8fafc" stroke="#94a3b8"/>
-          <rect x="65" y="49" width="130" height="28" stroke="#fbbf24" stroke-width="1.5"/>
-          <line x1="80" y1="49" x2="80" y2="77" stroke="#fbbf24"/>
-          <line x1="100" y1="49" x2="100" y2="77" stroke="#fbbf24"/>
-          <line x1="120" y1="49" x2="120" y2="77" stroke="#fbbf24"/>
-          <line x1="140" y1="49" x2="140" y2="77" stroke="#fbbf24"/>
-          <line x1="1
+      }
+    ];
+
+    let blueprints = JSON.parse(localStorage.getItem("builder_blueprints_v3")) || defaultBlueprints;
+    let activeCategory = "All";
+
+    function renderCards(items) {
+      const grid = document.getElementById("blueprintGrid");
+      grid.innerHTML = "";
+      items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openDetail(item);
+        const visual = item.image ? `<img src="${item.image}" alt="${item.title}" />` : item.svg;
+        card.innerHTML = `
+          <div class="card-diagram">${visual}</div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="tag">${item.category}</span>
+              ${item.isOnline ? `<span class="online-pill">🌐 Online Blueprint</span>` : `<span class="difficulty">${item.difficulty || "Guide"}</span>`}
+            </div>
+            <h2>${item.title}</h2>
+            <p>${item.summary}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function runSearch(query) {
+      const q = (query || "").trim();
+      if (!q) {
+        const filtered = blueprints.filter(b => activeCategory === "All" || b.category === activeCategory);
+        document.getElementById("resultCount").textContent = `${filtered.length} Saved Blueprints`;
+        renderCards(filtered);
+        return;
+      }
+
+      const localMatches = blueprints.filter(b =>
+        b.title.toLowerCase().includes(q.toLowerCase()) ||
+        b.summary.toLowerCase().includes(q.toLowerCase())
+      );
+
+      const qEnc = encodeURIComponent(q);
+      const onlineBlueprint = {
+        id: "online_" + Date.now(),
+        title: `${q} — Simplified Blueprint & Guide`,
+        category: "Online Search",
+        isOnline: true,
+        summary: `Simplified overview, diagram links, and build references for "${q}" across DIY and technical sources.`,
+        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="35" y="18" width="150" height="64" rx="8" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/><circle cx="110" cy="50" r="14" stroke="#34d399" stroke-width="2"/></svg>`,
+        queryText: q,
+        links: [
+          { label: `🛠️ DIY Build Steps on Instructables (${q})`, url: `https://www.instructables.com/search/?q=${qEnc}` },
+          { label: `🔧 Parts & Teardown on iFixit (${q})`, url: `https://www.ifixit.com/Search?query=${qEnc}` },
+          { label: `🖼️ Diagrams & Blueprints on Google (${q})`, url: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(q + " blueprint diagram")}` }
+        ]
+      };
+
+      const results = [...localMatches, onlineBlueprint];
+      document.getElementById("resultCount").textContent = `${results.length} Results for "${q}"`;
+      renderCards(results);
+    }
+
+    function openDetail(item) {
+      document.getElementById("modalTitle").textContent = item.title;
+      const body = document.getElementById("modalBody");
+
+      if (item.isOnline) {
+        body.innerHTML = `
+          <div class="info-block">
+            <h3>⚡ How to Simplify "${item.queryText}"</h3>
+            <div class="step-item"><div class="step-num">1</div><div><p>Identify the core function and power/input source of ${item.queryText}.</p></div></div>
+            <div class="step-item"><div class="step-num">2</div><div><p>List basic components, tools, and safety precautions before assembling.</p></div></div>
+            <div class="step-item"><div class="step-num">3</div><div><p>Follow a step-by-step build guide or diagram and test one module at a time.</p></div></div>
+          </div>
+          <div class="info-block">
+            <h3>🌐 Open Online Blueprints & Pictures</h3>
+            <div class="ext-links">
+              ${item.links.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="info-block">
+            <h3>⚡ Simplified Explanation</h3>
+            <p>${item.summary}</p>
+          </div>
+          <div class="info-block">
+            <h3>📐 Steps</h3>
+            ${(item.steps || []).map((s, i) => `
+              <div class="step-item">
+                <div class="step-num">${i + 1}</div>
+                <div><h4>${s.title}</h4><p>${s.text}</p></div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function openAddModal() { document.getElementById("addModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.getElementById("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runSearch(document.getElementById("searchInput").value);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      runSearch(e.target.value);
+    });
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        document.getElementById("searchInput").value = "";
+        runSearch("");
+      });
+    });
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const title = document.getElementById("newTitle").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const difficulty = document.getElementById("newDifficulty").value;
+      const summary = document.getElementById("newSummary").value.trim();
+      const steps = document.getElementById("newSteps").value.split("\n").filter(Boolean).map((text, i) => ({ title: `Step ${i+1}`, text }));
+      blueprints.unshift({
+        id: Date.now(), title, category, difficulty, summary,
+        svg: `<svg width="220" height="100" viewBox="0 0 220 100" fill="none"><rect x="45" y="20" width="130" height="60" rx="8" stroke="#38bdf8" stroke-width="2"/></svg>`,
+        steps
+      });
+      localStorage.setItem("builder_blueprints_v3", JSON.stringify(blueprints));
+      document.getElementById("addForm").reset();
+      closeModal("addModal");
+      runSearch("");
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "block";
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    runSearch("");
+  </script>
+</body>
+</html>
